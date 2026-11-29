@@ -1,17 +1,23 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class ScreamerVR : MonoBehaviour
 {
-    public GameObject monstre; 
-    public AudioSource cri;    
+    public GameObject monstre;
+    public AudioSource cri;
     public float delaiMin = 20f;
     public float delaiMax = 40f;
-    public float duree = 1f;
+    public float dureeSecours = 1.5f;
+
+    public GameObject champignon;
+    public float delaiChampignon = 3f;
+    public string nomSceneSuivante = "franck";
 
     void Start()
     {
-        monstre.SetActive(false);
+        if (monstre != null) monstre.SetActive(false);
+        if (champignon != null) champignon.SetActive(false);
         Invoke(nameof(Declencher), Random.Range(delaiMin, delaiMax));
     }
 
@@ -22,9 +28,27 @@ public class ScreamerVR : MonoBehaviour
 
     IEnumerator Apparaitre()
     {
-        monstre.SetActive(true);
-        if (cri != null) cri.Play();
-        yield return new WaitForSeconds(duree);
-        monstre.SetActive(false);
+        if (monstre != null) monstre.SetActive(true);
+
+        if (cri != null && cri.clip != null)
+        {
+            cri.Play();
+            yield return null;
+            yield return new WaitWhile(() => cri.isPlaying);
+        }
+        else
+        {
+            yield return new WaitForSeconds(dureeSecours);
+        }
+
+        if (monstre != null) monstre.SetActive(false);
+
+        yield return new WaitForSeconds(delaiChampignon);
+        if (champignon != null) champignon.SetActive(true);
+    }
+
+    public void AllerSceneFranck()
+    {
+        SceneManager.LoadScene(nomSceneSuivante);
     }
 }
