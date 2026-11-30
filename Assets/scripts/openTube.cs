@@ -10,12 +10,16 @@ public class VitrineOuverture : MonoBehaviour
     [Header("Audio")]
     public AudioSource musiqueOuvertureTube;
 
+    [Header("Menu Départ")]
+    public GameObject menuDepartCanvas;
+
     public float delaiAvantOuverture = 3f;
     public float hauteurOuverture = 0.8f;
     public float vitesseOuverture = 1.5f;
 
     private Vector3 positionFermee;
     private Vector3 positionOuverte;
+    private bool experienceDemarree = false;
 
     void Start()
     {
@@ -28,7 +32,26 @@ public class VitrineOuverture : MonoBehaviour
         {
             positionFermee = clocheOuvrante.localPosition;
             positionOuverte = positionFermee + new Vector3(0f, hauteurOuverture, 0f);
+        }
 
+        if (menuDepartCanvas != null)
+        {
+            menuDepartCanvas.SetActive(true);
+        }
+    }
+
+    public void DemarrerExperience()
+    {
+        if (experienceDemarree) return;
+        experienceDemarree = true;
+
+        if (menuDepartCanvas != null)
+        {
+            menuDepartCanvas.SetActive(false);
+        }
+
+        if (clocheOuvrante != null)
+        {
             StartCoroutine(OuvrirApresDelai());
         }
     }
