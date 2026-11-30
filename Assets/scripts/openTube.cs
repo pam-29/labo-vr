@@ -1,17 +1,18 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactables; 
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class VitrineOuverture : MonoBehaviour
 {
-    [Header("Références des objets")]
-    public Transform clocheOuvrante;        
+    public Transform clocheOuvrante;
     public XRBaseInteractable champignonInteractable;
 
-    [Header("Réglages de l'animation")]
-    public float delaiAvantOuverture = 3f;    
-    public float hauteurOuverture = 0.8f;      
-    public float vitesseOuverture = 1.5f;      
+    [Header("Audio")]
+    public AudioSource musiqueOuvertureTube;
+
+    public float delaiAvantOuverture = 3f;
+    public float hauteurOuverture = 0.8f;
+    public float vitesseOuverture = 1.5f;
 
     private Vector3 positionFermee;
     private Vector3 positionOuverte;
@@ -27,7 +28,7 @@ public class VitrineOuverture : MonoBehaviour
         {
             positionFermee = clocheOuvrante.localPosition;
             positionOuverte = positionFermee + new Vector3(0f, hauteurOuverture, 0f);
-            
+
             StartCoroutine(OuvrirApresDelai());
         }
     }
@@ -35,6 +36,11 @@ public class VitrineOuverture : MonoBehaviour
     private IEnumerator OuvrirApresDelai()
     {
         yield return new WaitForSeconds(delaiAvantOuverture);
+
+        if (musiqueOuvertureTube != null)
+        {
+            musiqueOuvertureTube.Play();
+        }
 
         float progression = 0f;
         while (progression < 1f)
