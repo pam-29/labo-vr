@@ -10,7 +10,6 @@ public class SpaceTransition : MonoBehaviour
     public float lightDuration = 5f;
     public string nextSceneName = "Scene_TubesMusicaux";
 
-    [Header("Audio")]
     public AudioSource musiqueChampignon;
 
     public void EnterSpaceMode()
