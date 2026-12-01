@@ -7,10 +7,8 @@ public class VitrineOuverture : MonoBehaviour
     public Transform clocheOuvrante;
     public XRBaseInteractable champignonInteractable;
 
-    [Header("Audio")]
     public AudioSource musiqueOuvertureTube;
 
-    [Header("Menu Départ")]
     public GameObject menuDepartCanvas;
 
     public float delaiAvantOuverture = 3f;
@@ -37,6 +35,10 @@ public class VitrineOuverture : MonoBehaviour
         if (menuDepartCanvas != null)
         {
             menuDepartCanvas.SetActive(true);
+        }
+        else
+        {
+            DemarrerExperience();
         }
     }
 

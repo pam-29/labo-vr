@@ -14,6 +14,10 @@ public class ScreamerVR : MonoBehaviour
     public float delaiChampignon = 3f;
     public string nomSceneSuivante = "franck";
 
+
+    public AudioSource sonChampignon;
+    public float delaiAvantSceneSuivante = 2f;
+
     void Start()
     {
         if (monstre != null) monstre.SetActive(false);
@@ -49,6 +53,18 @@ public class ScreamerVR : MonoBehaviour
 
     public void AllerSceneFranck()
     {
-        SceneManager.LoadScene(nomSceneSuivante);
+        StartCoroutine(ChangeScene());
+    }
+
+    private IEnumerator ChangeScene()
+    {
+        if (sonChampignon != null)
+        {
+            sonChampignon.Play();
+        }
+
+        yield return new WaitForSeconds(delaiAvantSceneSuivante);
+
+        SceneManager.LoadScene("franck");
     }
 }
