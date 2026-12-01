@@ -17,10 +17,13 @@ public class VitrineOuverture : MonoBehaviour
 
     private Vector3 positionFermee;
     private Vector3 positionOuverte;
+    private bool initialise = false;
     private bool experienceDemarree = false;
 
-    void Start()
+    void OnEnable()
     {
+        experienceDemarree = false;
+
         if (champignonInteractable != null)
         {
             champignonInteractable.enabled = false;
@@ -28,8 +31,15 @@ public class VitrineOuverture : MonoBehaviour
 
         if (clocheOuvrante != null)
         {
-            positionFermee = clocheOuvrante.localPosition;
-            positionOuverte = positionFermee + new Vector3(0f, hauteurOuverture, 0f);
+            if (!initialise)
+            {
+                positionFermee = clocheOuvrante.localPosition;
+                positionOuverte = positionFermee + new Vector3(0f, hauteurOuverture, 0f);
+                initialise = true;
+            }
+
+            clocheOuvrante.localPosition = positionFermee;
+            StopAllCoroutines();
         }
 
         if (menuDepartCanvas != null)
